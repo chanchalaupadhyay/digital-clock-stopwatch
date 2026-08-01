@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital-Clock-Stopwatc</title>
+    <style>
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+h1 {
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+.clock-section,
+.stopwatch-section {
+    background: rgba(255, 255, 255, 0.1);
+    width: 80%;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+#clock,
+#stopwatch {
+    font-size: 50px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+#date {
+    font-size: 20px;
+    margin-top: 15px;
+}
+button {
+    padding: 12px 25px;
+    margin: 8px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.08);
+    opacity: 0.9;
+}
+body.dark-mode {
+    background: #222;
+    color: white;
+}
+
+body.dark-mode .clock-section,
+body.dark-mode .stopwatch-section {
+    background: #333;
+}
+
+body.dark-mode #clock,
+body.dark-mode #stopwatch {
+    background: #111;
+    color: white;
+}/* Responsive Design */
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    #clock,
+    #stopwatch {
+        font-size: 40px;
+    }
+
+    button {
+        padding: 10px 18px;
+        font-size: 15px;
+        margin: 5px;
+    }
+
+    .clock-section,
+    .stopwatch-section {
+        width: 90%;
+        margin: 15px auto;
+    }
+}
+
+/* Mobile Screen */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #clock,
+    #stopwatch {
+        font-size: 30px;
+        letter-spacing: 2px;
+    }
+
+    button {
+        width: 90%;
+        margin: 5px auto;
+        display: block;
+    }
+
+    .clock-section,
+    .stopwatch-section {
+        width: 95%;
+        padding: 15px;
+    }
+}
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    #clock,
+    #stopwatch {
+        font-size: 40px;
+    }
+
+    button {
+        padding: 10px 18px;
+        font-size: 15px;
+        margin: 5px;
+    }
+
+    .clock-section,
+    .stopwatch-section {
+        width: 90%;
+        margin: 15px auto;
+    }
+}
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #clock,
+    #stopwatch {
+        font-size: 30px;
+        letter-spacing: 2px;
+    }
+
+    button {
+        width: 90%;
+        margin: 5px auto;
+        display: block;
+    }
+
+    .clock-section,
+    .stopwatch-section {
+        width: 95%;
+        padding: 15px;
+    }
+}
+    </style>
+</head>
+<body>
+    <h1>Digitalck & Stopwatch</h1>
+    <button id="themeBtn">🌙 Dark Mode</button>
+    <div class="clock-section">
+        <h2>Digital Clock</h2>
+         <div id="clock">
+            00:00:00
+        </div>
+         <div id="date">
+            Date
+        </div>
+    </div>
+    <div class="stopwatch-section">
+        <h2>Stopwatch</h2>
+            <div id="stopwatch">
+            00:00:00
+        </div>
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+    </div>
+<script>
+        function updateClock() {
+    let now = new Date();
+
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    hours = hours < 10 ? "0" + hours : hours;
+    minutes = minutes < 10 ? "0" + minutes : minutes;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+    document.getElementById("clock").innerHTML =
+        hours + ":" + minutes + ":" + seconds;
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+let seconds = 0;
+let minutes = 0;
+let hours = 0;
+
+let stopwatchInterval;
+
+function updateStopwatch() {
+    seconds++;
+
+    if (seconds == 60) {
+        seconds = 0;
+        minutes++;
+    }
+
+    if (minutes == 60) {
+        minutes = 0;
+        hours++;
+    }
+
+    let h = hours < 10 ? "0" + hours : hours;
+    let m = minutes < 10 ? "0" + minutes : minutes;
+    let s = seconds < 10 ? "0" + seconds : seconds;
+
+    document.getElementById("stopwatch").innerHTML =
+        h + ":" + m + ":" + s;
+}
+function startStopwatch() {
+   if (stopwatchInterval){
+    return;
+   }
+   stopwatchInterval = setInterval(updateStopwatch, 1000);
+}
+function pauseStopwatch() {
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
+}
+function resetStopwatch() {
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
+    seconds = 0;
+    minutes = 0;
+    hours = 0;
+
+    document.getElementById("stopwatch").innerHTML = "00:00:00";
+} 
+document.getElementById("startBtn").onclick = startStopwatch;
+document.getElementById("pauseBtn").onclick = pauseStopwatch;
+document.getElementById("resetBtn").onclick = resetStopwatch;
+let themeBtn = document.getElementById("themeBtn");
+
+themeBtn.onclick = function() {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        themeBtn.innerHTML = "☀️ Light Mode";
+    } else {
+        themeBtn.innerHTML = "🌙 Dark Mode";
+    }
+};
+    </script>
+</body>
+</html>
