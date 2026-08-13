@@ -285,9 +285,9 @@ This project was developed as part of the Web Development Training Program at:
 
 **Name:** Chanchala Upadhyay
 
-**Roll Number:** Your Roll Number
+**Roll Number:** 19
 
-**Batch:** Your Batch
+**Branch:** Computer Technology
 
 **Course:** Web Development
 
@@ -295,7 +295,7 @@ This project was developed as part of the Web Development Training Program at:
 
 **Project Duration:** 1.5 Months
 
-**Submission Date:** Your Submission Date
+**Submission Date:** 01/08/2026
 
 ---
 
